@@ -11,6 +11,7 @@ COPY Modelfile.ucs /root/.ollama/Modelfile.ucs
 RUN (ollama serve &) && \
     sleep 5 && \
     ollama pull gemma3:4b && \
+    ollama pull llama3.1:8b && \
     ollama create gemma3-kids -f /root/.ollama/Modelfile.kids && \
     ollama create gemma3-open -f /root/.ollama/Modelfile.ucs && \
     sleep 2
