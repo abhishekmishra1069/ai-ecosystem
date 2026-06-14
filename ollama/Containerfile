@@ -1,0 +1,16 @@
+FROM docker.io/ollama/ollama:latest
+
+# Expose the local inference port
+EXPOSE 11434
+
+# Copy both custom profiles into the container space
+COPY Modelfile.kids /root/.ollama/Modelfile.kids
+COPY Modelfile.ucs /root/.ollama/Modelfile.ucs
+
+# Start a background runner, download the base weights, and bake both variations
+RUN (ollama serve &) && \
+    sleep 5 && \
+    ollama pull gemma3:4b && \
+    ollama create gemma3-kids -f /root/.ollama/Modelfile.kids && \
+    ollama create gemma3-open -f /root/.ollama/Modelfile.ucs && \
+    sleep 2

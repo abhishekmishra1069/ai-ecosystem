@@ -1,0 +1,41 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: ai-ecosystem
+  labels:
+    app: local-ai
+spec:
+  containers:
+    # --- Container 1: Ollama Engine (With your custom Modelfiles) ---
+    - name: ollama
+      image: localhost/ollama-custom:latest
+      ports:
+        - containerPort: 11434    # Internal port the Ollama binary listens on
+          hostPort: 11434         # Port exposed directly to your Mac host network
+          protocol: TCP
+      volumeMounts:
+        - name: ollama-storage
+          mountPath: /root/.ollama
+
+    # --- Container 2: Open WebUI Dashboard UI Panel ---
+    - name: open-webui
+      image: localhost/webui-custom:latest
+      ports:
+        - containerPort: 8080     # Reverted and locked to default Open WebUI port
+          hostPort: 3000          # Maps your Mac browser path to http://localhost:3000
+          protocol: TCP
+      volumeMounts:
+        - name: webui-storage
+          mountPath: /app/backend/data
+
+  # --- Persistent Host & Container Volume Bindings ---
+  volumes:
+    # Mounts your physical directory where your model profiles and weights are managed
+    - name: ollama-storage
+      hostPath:
+        path: /Users/abhishekmishra/ollama/data
+    
+    # Persistent database storage layer for users, chat histories, and platform settings
+    - name: webui-storage
+      persistentVolumeClaim:
+        claimName: open-webui-data

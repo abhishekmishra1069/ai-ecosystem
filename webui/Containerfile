@@ -1,0 +1,22 @@
+FROM ghcr.io/open-webui/open-webui:main
+
+ENV PORT=8080
+EXPOSE 8080
+
+# --- Connection Configurations ---
+ENV OLLAMA_BASE_URL=http://127.0.0.1:11434
+
+# --- Custom Branding UI Configurations ---
+ENV WEBUI_NAME="Mishra's Local AI Platform"
+#ENV WEBUI_FAVICON_URL="https://yourdomain.com/favicon.ico"
+#ENV AIO_IMAGES_LOGO_URL="https://yourdomain.com/logo.png"
+
+# --- Behavioral Guardrails ---
+ENV ENABLE_SIGNUP=True
+# Forces all new signups to wait for Admin approval before seeing models (Crucial for public Cloudflare links!)
+ENV DEFAULT_USER_ROLE="pending" 
+
+# --- Model & UI Presets ---
+ENV DEFAULT_MODELS="gemma3-kids"
+
+#ENTRYPOINT ["/run.sh"]
